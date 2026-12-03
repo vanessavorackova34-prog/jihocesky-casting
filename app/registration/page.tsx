@@ -216,6 +216,8 @@ export default function Registration() {
         shoe_size: f.get("shoe_size") ? Number(f.get("shoe_size")) : null,
         has_driving_license: f.get("has_driving_license") === "yes",
         has_own_car: f.get("has_own_car") === "yes",
+        hair_color: f.get("hair_color") || null,
+        eye_color: f.get("eye_color") || null,
         clothing_size: f.get("clothing_size") || null,
         trouser_size: f.get("trouser_size") || null,
         head_cm: f.get("head_cm") ? Number(f.get("head_cm")) : null,
@@ -534,6 +536,8 @@ export default function Registration() {
                 <label>Own car</label>
                 <select name="has_own_car" defaultValue="no"><option value="no">No</option><option value="yes">Yes</option></select>
               </div>
+              <div className="field"><label>Hair color</label><select name="hair_color"><option value="">Not specified</option><option value="Hnědé">Brown</option><option value="Černé">Black</option><option value="Blond">Blond</option><option value="Zrzavé">Red</option><option value="Šedé">Grey</option><option value="Bílé">White</option><option value="Bez vlasů">Bald</option><option value="Jiné">Other</option></select></div>
+<div className="field"><label>Eye color</label><select name="eye_color"><option value="">Not specified</option><option value="Hnědé">Brown</option><option value="Modré">Blue</option><option value="Zelené">Green</option><option value="Šedé">Grey</option><option value="Oříškové">Hazel</option><option value="Jiné">Other</option></select></div>
               <div className="field"><label>Clothing size</label><input name="clothing_size" placeholder="např. M / 38" /></div>
               <div className="field"><label>Trouser size</label><input name="trouser_size" placeholder="např. 32 / 40" /></div>
               <div className="field"><label>Head circumference (cm)</label><input name="head_cm" type="number" min="30" max="80" step="0.5" /></div>
