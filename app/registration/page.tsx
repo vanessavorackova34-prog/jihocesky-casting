@@ -536,8 +536,8 @@ export default function Registration() {
                 <label>Own car</label>
                 <select name="has_own_car" defaultValue="no"><option value="no">No</option><option value="yes">Yes</option></select>
               </div>
-              <div className="field"><label>Hair color</label><select name="hair_color"><option value="">Not specified</option><option value="Hnědé">Brown</option><option value="Černé">Black</option><option value="Blond">Blond</option><option value="Zrzavé">Red</option><option value="Šedé">Grey</option><option value="Bílé">White</option><option value="Bez vlasů">Bald</option><option value="Jiné">Other</option></select></div>
-<div className="field"><label>Eye color</label><select name="eye_color"><option value="">Not specified</option><option value="Hnědé">Brown</option><option value="Modré">Blue</option><option value="Zelené">Green</option><option value="Šedé">Grey</option><option value="Oříškové">Hazel</option><option value="Jiné">Other</option></select></div>
+              <div className="field"><label>Hair color *</label><select name="hair_color" required defaultValue=""><option value="">Select</option><option value="Hnědé">Brown</option><option value="Černé">Black</option><option value="Blond">Blond</option><option value="Zrzavé">Red</option><option value="Šedé">Grey</option><option value="Bílé">White</option><option value="Bez vlasů">Bald</option><option value="Jiné">Other</option></select></div>
+<div className="field"><label>Eye color *</label><select name="eye_color" required defaultValue=""><option value="">Select</option><option value="Hnědé">Brown</option><option value="Modré">Blue</option><option value="Zelené">Green</option><option value="Šedé">Grey</option><option value="Oříškové">Hazel</option><option value="Jiné">Other</option></select></div>
               <div className="field"><label>Clothing size</label><input name="clothing_size" placeholder="např. M / 38" /></div>
               <div className="field"><label>Trouser size</label><input name="trouser_size" placeholder="např. 32 / 40" /></div>
               <div className="field"><label>Head circumference (cm)</label><input name="head_cm" type="number" min="30" max="80" step="0.5" /></div>
@@ -560,9 +560,9 @@ export default function Registration() {
               </div>
 
               <div className="field full">
-                <label>Would you like a professional profile photo session for CZK 600?</label>
-                <select name="professional_photoshoot_interest" defaultValue="">
-                  <option value="">Select možnost</option>
+                <label>Would you like a professional profile photo session for CZK 600? *</label>
+                <select name="professional_photoshoot_interest" required defaultValue="">
+                  <option value="">Select an option</option>
                   <option value="yes">Yes</option>
                   <option value="no">No</option>
                 </select>
