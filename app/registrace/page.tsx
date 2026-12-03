@@ -144,8 +144,8 @@ export default function Registration() {
     const form = e.currentTarget;
     const f = new FormData(form);
     const actingDetails: string[] = [];
-    if (f.get("role") === "Herec / herečka") {
-      const groups = [{"key":"school","label":"Herecká škola / konzervatoř","fields":[{"name":"school_name","label":"Název školy"},{"name":"school_subject","label":"Studovaný obor"}]},{"key":"theatre","label":"Divadelní zkušenosti","fields":[{"name":"theatre_name","label":"Název divadla"},{"name":"theatre_roles","label":"Odehrané role"}]},{"key":"film","label":"Mluvené filmové či seriálové role","fields":[{"name":"film_roles","label":"Název projektu a role"}]}];
+    if (["Herec / herečka", "Profesionální herec / herečka", "FE", "EPI"].includes(String(f.get("role")))) {
+      const groups = [{"key":"school","label":"Herecká škola / konzervatoř","fields":[{"name":"school_name","label":"Název školy"},{"name":"school_subject","label":"Studovaný obor"}]},{"key":"theatre","label":"Divadelní zkušenosti","fields":[{"name":"theatre_name","label":"Název divadla"},{"name":"theatre_roles","label":"Odehrané role"}]},{"key":"film","label":"Film, seriály, reklamy, FE nebo EPI role","fields":[{"name":"film_roles","label":"Název projektu a role"}]}];
       if (!acting.length) { setErr("Vyberte alespoň jednu hereckou zkušenost, nebo zvolte Komparz."); return; }
       for (const group of groups.filter(g => acting.includes(g.key))) {
         const values = group.fields.map(field => String(f.get(field.name) || "").trim());
@@ -469,6 +469,9 @@ export default function Registration() {
                   <option value="">Vyberte</option>
                   <option>Herec / herečka</option>
                   <option>Komparz</option>
+                  <option value="FE">FE – výrazný komparz</option>
+                  <option value="EPI">EPI – epizodní role</option>
+                  <option value="Profesionální herec / herečka">Profesionální herec / herečka</option>
                   <option>Statista</option>
                   <option>Model / modelka</option>
                   <option>Kaskadér</option>
@@ -477,7 +480,7 @@ export default function Registration() {
                 </select>
               </div>
 
-              {role === "Herec / herečka" && (
+              {["Herec / herečka", "Profesionální herec / herečka", "FE", "EPI"].includes(role) && (
                 <div className="field full">
                   <label>Herecké vzdělání a zkušenosti *</label>
                   <p className="muted">Vyberte alespoň jednu možnost. Bez hereckých zkušeností zvolte Komparz.</p>
@@ -485,7 +488,7 @@ export default function Registration() {
                   {acting.includes("school") && <div className="grid"><div className="field"><label htmlFor="school_name">Název školy *</label><input id="school_name" name="school_name" required maxLength={500} /></div><div className="field"><label htmlFor="school_subject">Studovaný obor *</label><input id="school_subject" name="school_subject" required maxLength={500} /></div></div>}</div>
 <div style={{marginBottom:12}}><label style={{display:"flex",alignItems:"center",gap:8}}><input style={{width:"auto"}} type="checkbox" checked={acting.includes("theatre")} onChange={e => setActing(old => e.target.checked ? [...old,"theatre"] : old.filter(v => v !== "theatre"))} />Divadelní zkušenosti</label>
                   {acting.includes("theatre") && <div className="grid"><div className="field"><label htmlFor="theatre_name">Název divadla *</label><input id="theatre_name" name="theatre_name" required maxLength={500} /></div><div className="field"><label htmlFor="theatre_roles">Odehrané role *</label><input id="theatre_roles" name="theatre_roles" required maxLength={500} /></div></div>}</div>
-<div style={{marginBottom:12}}><label style={{display:"flex",alignItems:"center",gap:8}}><input style={{width:"auto"}} type="checkbox" checked={acting.includes("film")} onChange={e => setActing(old => e.target.checked ? [...old,"film"] : old.filter(v => v !== "film"))} />Mluvené filmové či seriálové role</label>
+<div style={{marginBottom:12}}><label style={{display:"flex",alignItems:"center",gap:8}}><input style={{width:"auto"}} type="checkbox" checked={acting.includes("film")} onChange={e => setActing(old => e.target.checked ? [...old,"film"] : old.filter(v => v !== "film"))} />Film, seriály, reklamy, FE nebo EPI role</label>
                   {acting.includes("film") && <div className="grid"><div className="field"><label htmlFor="film_roles">Název projektu a role *</label><input id="film_roles" name="film_roles" required maxLength={500} /></div></div>}</div>
                 </div>
               )}
