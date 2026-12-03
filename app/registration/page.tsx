@@ -143,6 +143,9 @@ export default function Registration() {
 
     const form = e.currentTarget;
     const f = new FormData(form);
+    const showreel = String(f.get("showreel_url") || "").trim();
+    if (["Herec / herečka","Profesionální herec / herečka"].includes(String(f.get("role"))) && !showreel) { setErr("Please provide your showreel link."); return; }
+    if (showreel && !/^https:\/\//i.test(showreel)) { setErr("Use a valid HTTPS video link."); return; }
     const actingDetails: string[] = [];
     if (["Herec / herečka", "Profesionální herec / herečka", "FE", "EPI"].includes(String(f.get("role")))) {
       const groups = [{"key":"school","label":"Acting school / conservatory","fields":[{"name":"school_name","label":"School name"},{"name":"school_subject","label":"Field of study"}]},{"key":"theatre","label":"Theatre experience","fields":[{"name":"theatre_name","label":"Theatre name"},{"name":"theatre_roles","label":"Roles performed"}]},{"key":"film","label":"Film, television, commercials, FE or EPI roles","fields":[{"name":"film_roles","label":"Project title and role"}]}];
@@ -231,6 +234,7 @@ export default function Registration() {
             : f.get("professional_photoshoot_interest") === "no"
               ? false
               : null,
+        showreel_url: showreel || null,
         photo_paths: [],
       };
 
@@ -588,6 +592,11 @@ export default function Registration() {
                 >
                   Up to 5 photos, 10 MB each. Photos are optimized automatically before upload.
                 </div>
+              </div>
+              <div className="field full">
+                <label>Acting showreel / video link {["Herec / herečka","Profesionální herec / herečka"].includes(role) ? "*" : "(optional)"}</label>
+                <input name="showreel_url" type="url" placeholder="https://..." required={["Herec / herečka","Profesionální herec / herečka"].includes(role)} />
+                <p className="muted">YouTube, Vimeo or a shared video link accessible to the casting team.</p>
               </div>
             </div>
 
