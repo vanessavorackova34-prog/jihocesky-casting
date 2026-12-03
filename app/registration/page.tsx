@@ -124,6 +124,8 @@ export default function Registration() {
   const [sending, setSending] = useState(false);
   const [myLink, setMyLink] = useState("");
   const [copied, setCopied] = useState(false);
+  const [role, setRole] = useState("");
+  const [acting, setActing] = useState<string[]>([]);
 
   const [selectedCountry, setSelectedCountry] = useState("Česká republika");
   const [selectedRegion, setSelectedRegion] = useState("");
@@ -141,6 +143,16 @@ export default function Registration() {
 
     const form = e.currentTarget;
     const f = new FormData(form);
+    const actingDetails: string[] = [];
+    if (f.get("role") === "Herec / herečka") {
+      const groups = [{"key":"school","label":"Acting school / conservatory","fields":[{"name":"school_name","label":"School name"},{"name":"school_subject","label":"Field of study"}]},{"key":"theatre","label":"Theatre experience","fields":[{"name":"theatre_name","label":"Theatre name"},{"name":"theatre_roles","label":"Roles performed"}]},{"key":"film","label":"Speaking roles in film or television","fields":[{"name":"film_roles","label":"Project title and role"}]}];
+      if (!acting.length) { setErr("Select at least one acting qualification or choose Background actor."); return; }
+      for (const group of groups.filter(g => acting.includes(g.key))) {
+        const values = group.fields.map(field => String(f.get(field.name) || "").trim());
+        if (values.some(v => !v)) { setErr("Complete all selected acting details."); return; }
+        actingDetails.push(group.label + ": " + group.fields.map((field,i) => field.label + ": " + values[i]).join("; "));
+      }
+    }
 
     const photos = f.getAll("photos").filter(
       (item): item is File =>
@@ -209,7 +221,7 @@ export default function Registration() {
         head_cm: f.get("head_cm") ? Number(f.get("head_cm")) : null,
         languages: f.get("languages") || null,
         skills: f.get("skills") || null,
-        experience: f.get("experience"),
+        experience: [...actingDetails, String(f.get("experience") || "").trim()].filter(Boolean).join("\n"),
         availability: f.get("availability"),
         professional_photoshoot_interest:
           f.get("professional_photoshoot_interest") === "yes"
@@ -303,6 +315,8 @@ export default function Registration() {
       setMyLink(link);
 
       form.reset();
+      setRole("");
+      setActing([]);
       setSelectedCountry("Česká republika");
       setSelectedRegion("");
       setSelectedCity("");
@@ -451,7 +465,8 @@ export default function Registration() {
 
               <div className="field">
                 <label>Role / type *</label>
-                <select name="role">
+                <select name="role" required value={role} onChange={e => { setRole(e.target.value); setActing([]); }}>
+                  <option value="">Select</option>
                   <option value="Herec / herečka">Actor</option>
                   <option value="Komparz">Background actor</option>
                   <option value="Statista">Extra</option>
@@ -461,6 +476,19 @@ export default function Registration() {
                   <option value="Jiné">Other</option>
                 </select>
               </div>
+
+              {role === "Herec / herečka" && (
+                <div className="field full">
+                  <label>Acting qualifications and experience *</label>
+                  <p className="muted">Select at least one option. Without acting experience, choose Background actor.</p>
+                  <div style={{marginBottom:12}}><label style={{display:"flex",alignItems:"center",gap:8}}><input style={{width:"auto"}} type="checkbox" checked={acting.includes("school")} onChange={e => setActing(old => e.target.checked ? [...old,"school"] : old.filter(v => v !== "school"))} />Acting school / conservatory</label>
+                  {acting.includes("school") && <div className="grid"><div className="field"><label htmlFor="school_name">School name *</label><input id="school_name" name="school_name" required maxLength={500} /></div><div className="field"><label htmlFor="school_subject">Field of study *</label><input id="school_subject" name="school_subject" required maxLength={500} /></div></div>}</div>
+<div style={{marginBottom:12}}><label style={{display:"flex",alignItems:"center",gap:8}}><input style={{width:"auto"}} type="checkbox" checked={acting.includes("theatre")} onChange={e => setActing(old => e.target.checked ? [...old,"theatre"] : old.filter(v => v !== "theatre"))} />Theatre experience</label>
+                  {acting.includes("theatre") && <div className="grid"><div className="field"><label htmlFor="theatre_name">Theatre name *</label><input id="theatre_name" name="theatre_name" required maxLength={500} /></div><div className="field"><label htmlFor="theatre_roles">Roles performed *</label><input id="theatre_roles" name="theatre_roles" required maxLength={500} /></div></div>}</div>
+<div style={{marginBottom:12}}><label style={{display:"flex",alignItems:"center",gap:8}}><input style={{width:"auto"}} type="checkbox" checked={acting.includes("film")} onChange={e => setActing(old => e.target.checked ? [...old,"film"] : old.filter(v => v !== "film"))} />Speaking roles in film or television</label>
+                  {acting.includes("film") && <div className="grid"><div className="field"><label htmlFor="film_roles">Project title and role *</label><input id="film_roles" name="film_roles" required maxLength={500} /></div></div>}</div>
+                </div>
+              )}
 
               <div className="field">
                 <label>Height (cm)</label>
