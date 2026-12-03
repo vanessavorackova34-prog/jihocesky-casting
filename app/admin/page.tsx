@@ -20,6 +20,7 @@ type Candidate = {
   phone: string | null;
   email: string | null;
   role: string;
+  showreel_url: string | null;
   hair_color: string | null;
   eye_color: string | null;
   height_cm: number | null;
@@ -408,6 +409,7 @@ export default function AdminPage() {
           kraj: editingCandidate.kraj,
           height_cm: editingCandidate.height_cm,
           role: editingCandidate.role,
+          showreel_url: editingCandidate.showreel_url || null,
           hair_color: editingCandidate.hair_color || null,
           eye_color: editingCandidate.eye_color || null,
           photo_paths: paths,
@@ -1293,7 +1295,7 @@ function downloadBackup() {
               <h2>✏️ Upravit profil</h2>
               <p>Profil a jeho historie zůstanou zachované.</p>
               {([
-                ["first_name", "Jméno"], ["last_name", "Příjmení"], ["phone", "Telefon"], ["email", "E-mail"], ["city", "Město"], ["kraj", "Kraj"], ["height_cm", "Výška (cm)"], ["hair_color", "Barva vlasů"], ["eye_color", "Barva očí"]
+                ["first_name", "Jméno"], ["last_name", "Příjmení"], ["phone", "Telefon"], ["email", "E-mail"], ["city", "Město"], ["kraj", "Kraj"], ["height_cm", "Výška (cm)"], ["hair_color", "Barva vlasů"], ["eye_color", "Barva očí"], ["showreel_url", "Odkaz na showreel"]
               ] as const).map(([field, label]) => (
                 <label key={field} style={{ display: "block", marginBottom: 12 }}>
                   {label}
@@ -1525,6 +1527,7 @@ function downloadBackup() {
 
                 <Info label="Řidičský průkaz" value={selectedCandidate.has_driving_license ? "Ano" : "Ne"} />
                 <Info label="Vlastní auto" value={selectedCandidate.has_own_car ? "Ano" : "Ne"} />
+                {selectedCandidate.showreel_url && /^https:\/\//i.test(selectedCandidate.showreel_url) && <a href={selectedCandidate.showreel_url} target="_blank" rel="noopener noreferrer" style={{color:"#fff",textDecoration:"underline"}}>▶ Otevřít herecký showreel</a>}
                 <Info label="Barva vlasů" value={selectedCandidate.hair_color} />
                 <Info label="Barva očí" value={selectedCandidate.eye_color} />
                 <Info label="Konfekční velikost" value={selectedCandidate.clothing_size} />
