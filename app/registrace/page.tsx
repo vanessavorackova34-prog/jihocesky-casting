@@ -143,6 +143,9 @@ export default function Registration() {
 
     const form = e.currentTarget;
     const f = new FormData(form);
+    const showreel = String(f.get("showreel_url") || "").trim();
+    if (["Herec / herečka","Profesionální herec / herečka"].includes(String(f.get("role"))) && !showreel) { setErr("Vložte odkaz na herecký showreel."); return; }
+    if (showreel && !/^https:\/\//i.test(showreel)) { setErr("Vložte platný HTTPS odkaz na video."); return; }
     const actingDetails: string[] = [];
     if (["Herec / herečka", "Profesionální herec / herečka", "FE", "EPI"].includes(String(f.get("role")))) {
       const groups = [{"key":"school","label":"Herecká škola / konzervatoř","fields":[{"name":"school_name","label":"Název školy"},{"name":"school_subject","label":"Studovaný obor"}]},{"key":"theatre","label":"Divadelní zkušenosti","fields":[{"name":"theatre_name","label":"Název divadla"},{"name":"theatre_roles","label":"Odehrané role"}]},{"key":"film","label":"Film, seriály, reklamy, FE nebo EPI role","fields":[{"name":"film_roles","label":"Název projektu a role"}]}];
@@ -231,6 +234,7 @@ export default function Registration() {
             : f.get("professional_photoshoot_interest") === "no"
               ? false
               : null,
+        showreel_url: showreel || null,
         photo_paths: [],
       };
 
@@ -591,6 +595,11 @@ export default function Registration() {
                 >
                   Max. 5 fotografií, 10 MB každá. Před odesláním se fotografie automaticky optimalizují pro rychlé a kvalitní zobrazení.
                 </div>
+              </div>
+              <div className="field full">
+                <label>Herecký showreel / odkaz na video {["Herec / herečka","Profesionální herec / herečka"].includes(role) ? "*" : "(nepovinné)"}</label>
+                <input name="showreel_url" type="url" placeholder="https://..." required={["Herec / herečka","Profesionální herec / herečka"].includes(role)} />
+                <p className="muted">YouTube, Vimeo nebo sdílený odkaz na video dostupné castingovému týmu.</p>
               </div>
             </div>
 
