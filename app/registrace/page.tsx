@@ -536,8 +536,8 @@ export default function Registration() {
                 <label>Vlastní auto</label>
                 <select name="has_own_car" defaultValue="no"><option value="no">Ne</option><option value="yes">Ano</option></select>
               </div>
-              <div className="field"><label>Barva vlasů</label><select name="hair_color"><option value="">Neuvedeno</option><option value="Hnědé">Hnědé</option><option value="Černé">Černé</option><option value="Blond">Blond</option><option value="Zrzavé">Zrzavé</option><option value="Šedé">Šedé</option><option value="Bílé">Bílé</option><option value="Bez vlasů">Bez vlasů</option><option value="Jiné">Jiné</option></select></div>
-<div className="field"><label>Barva očí</label><select name="eye_color"><option value="">Neuvedeno</option><option value="Hnědé">Hnědé</option><option value="Modré">Modré</option><option value="Zelené">Zelené</option><option value="Šedé">Šedé</option><option value="Oříškové">Oříškové</option><option value="Jiné">Jiné</option></select></div>
+              <div className="field"><label>Barva vlasů *</label><select name="hair_color" required defaultValue=""><option value="">Vyberte</option><option value="Hnědé">Hnědé</option><option value="Černé">Černé</option><option value="Blond">Blond</option><option value="Zrzavé">Zrzavé</option><option value="Šedé">Šedé</option><option value="Bílé">Bílé</option><option value="Bez vlasů">Bez vlasů</option><option value="Jiné">Jiné</option></select></div>
+<div className="field"><label>Barva očí *</label><select name="eye_color" required defaultValue=""><option value="">Vyberte</option><option value="Hnědé">Hnědé</option><option value="Modré">Modré</option><option value="Zelené">Zelené</option><option value="Šedé">Šedé</option><option value="Oříškové">Oříškové</option><option value="Jiné">Jiné</option></select></div>
               <div className="field"><label>Konfekční velikost</label><input name="clothing_size" placeholder="např. M / 38" /></div>
               <div className="field"><label>Velikost kalhot</label><input name="trouser_size" placeholder="např. 32 / 40" /></div>
               <div className="field"><label>Obvod hlavy (cm)</label><input name="head_cm" type="number" min="30" max="80" step="0.5" /></div>
@@ -560,8 +560,8 @@ export default function Registration() {
               </div>
 
               <div className="field full">
-                <label>Máte zájem o profesionální přefocení do databáze LEXAPA CASTING za 600 Kč?</label>
-                <select name="professional_photoshoot_interest" defaultValue="">
+                <label>Máte zájem o profesionální přefocení do databáze LEXAPA CASTING za 600 Kč? *</label>
+                <select name="professional_photoshoot_interest" required defaultValue="">
                   <option value="">Vyberte možnost</option>
                   <option value="yes">Ano</option>
                   <option value="no">Ne</option>
