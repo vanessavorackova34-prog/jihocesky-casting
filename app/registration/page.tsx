@@ -453,14 +453,14 @@ export default function Registration() {
               </div>
 
               <div className="field">
-                <label>Phone</label>
-                <input name="phone" />
+                <label>Phone *</label>
+                <input name="phone" type="tel" required />
               </div>
 
               <div className="field">
-                <label>Email</label>
+                <label>Email *</label>
                 <input
-                  name="email"
+                  name="email" required
                   type="email"
                 />
               </div>
@@ -496,67 +496,67 @@ export default function Registration() {
               )}
 
               <div className="field">
-                <label>Height (cm)</label>
+                <label>Height (cm) *</label>
                 <input
-                  name="height_cm"
+                  name="height_cm" required
                   type="number"
                 />
               </div>
 
               <div className="field">
-                <label>Chest (cm)</label>
-                <input name="chest_cm" type="number" min="30" max="200" />
+                <label>Chest (cm) *</label>
+                <input name="chest_cm" required type="number" min="30" max="200" />
               </div>
 
               <div className="field">
-                <label>Waist (cm)</label>
-                <input name="waist_cm" type="number" min="30" max="200" />
+                <label>Waist (cm) *</label>
+                <input name="waist_cm" required type="number" min="30" max="200" />
               </div>
 
               <div className="field">
-                <label>Hips (cm)</label>
-                <input name="hips_cm" type="number" min="30" max="200" />
+                <label>Hips (cm) *</label>
+                <input name="hips_cm" required type="number" min="30" max="200" />
               </div>
 
               <div className="field">
-                <label>Inseam (cm)</label>
-                <input name="inseam_cm" type="number" min="20" max="140" />
+                <label>Inseam (cm) *</label>
+                <input name="inseam_cm" required type="number" min="20" max="140" />
               </div>
 
               <div className="field">
-                <label>Shoe size (EU)</label>
-                <input name="shoe_size" type="number" min="15" max="55" step="0.5" />
+                <label>Shoe size (EU) *</label>
+                <input name="shoe_size" required type="number" min="15" max="55" step="0.5" />
               </div>
 
               <div className="field">
-                <label>Driving licence</label>
-                <select name="has_driving_license" defaultValue="no"><option value="no">No</option><option value="yes">Yes</option></select>
+                <label>Driving licence *</label>
+                <select name="has_driving_license" required defaultValue=""><option value="">Select</option><option value="no">No</option><option value="yes">Yes</option></select>
               </div>
               <div className="field">
-                <label>Own car</label>
-                <select name="has_own_car" defaultValue="no"><option value="no">No</option><option value="yes">Yes</option></select>
+                <label>Own car *</label>
+                <select name="has_own_car" required defaultValue=""><option value="">Select</option><option value="no">No</option><option value="yes">Yes</option></select>
               </div>
               <div className="field"><label>Hair color *</label><select name="hair_color" required defaultValue=""><option value="">Select</option><option value="Hnědé">Brown</option><option value="Černé">Black</option><option value="Blond">Blond</option><option value="Zrzavé">Red</option><option value="Šedé">Grey</option><option value="Bílé">White</option><option value="Bez vlasů">Bald</option><option value="Jiné">Other</option></select></div>
 <div className="field"><label>Eye color *</label><select name="eye_color" required defaultValue=""><option value="">Select</option><option value="Hnědé">Brown</option><option value="Modré">Blue</option><option value="Zelené">Green</option><option value="Šedé">Grey</option><option value="Oříškové">Hazel</option><option value="Jiné">Other</option></select></div>
-              <div className="field"><label>Clothing size</label><input name="clothing_size" placeholder="např. M / 38" /></div>
-              <div className="field"><label>Trouser size</label><input name="trouser_size" placeholder="např. 32 / 40" /></div>
-              <div className="field"><label>Head circumference (cm)</label><input name="head_cm" type="number" min="30" max="80" step="0.5" /></div>
-              <div className="field full"><label>Languages</label><input name="languages" placeholder="např. angličtina, němčina, italština" /></div>
-              <div className="field full"><label>Skills</label><textarea name="skills" placeholder="Např. jízda na koni, tanec, zpěv, plavání, bojové sporty, hudební nástroje..." /></div>
+              <div className="field"><label>Clothing size *</label><input name="clothing_size" required placeholder="např. M / 38" /></div>
+              <div className="field"><label>Trouser size *</label><input name="trouser_size" required placeholder="např. 32 / 40" /></div>
+              <div className="field"><label>Head circumference (cm) *</label><input name="head_cm" required type="number" min="30" max="80" step="0.5" /></div>
+              <div className="field full"><label>Languages *</label><input name="languages" required placeholder="např. angličtina, němčina, italština" /></div>
+              <div className="field full"><label>Skills *</label><textarea name="skills" required placeholder="List skills or enter None" /></div>
 
               <div className="field full">
-                <label>Experience</label>
+                <label>Experience *</label>
 
                 <textarea
-                  name="experience"
-                  placeholder="Herectví, divadlo, film, reklama, modeling..."
+                  name="experience" required
+                  placeholder="Acting, theatre, film, commercials, or none"
                 />
               </div>
 
               <div className="field full">
-                <label>Availability / notes</label>
+                <label>Availability / notes *</label>
 
-                <textarea name="availability" />
+                <textarea name="availability" required placeholder="Available / no restrictions" />
               </div>
 
               <div className="field full">
