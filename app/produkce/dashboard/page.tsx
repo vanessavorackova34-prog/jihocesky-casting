@@ -30,6 +30,7 @@ type Candidate = {
   status?: string | null;
   gender?: string | null;
   photo_paths?: string[] | null;
+  showreel_url?: string | null;
 };
 
 function getSupabase() {
@@ -854,6 +855,8 @@ export default function ProductionDashboard() {
               </div>
             )}
 
+            {selectedCandidate.showreel_url && <Showreel key={selectedCandidate.id} url={selectedCandidate.showreel_url} />}
+
             <div
               style={{
                 display: "grid",
@@ -953,6 +956,27 @@ export default function ProductionDashboard() {
       )}
     </main>
   );
+}
+
+
+function Showreel({url}:{url:string}) {
+  let link: URL;
+  try { link = new URL(url); } catch { return null; }
+  if (link.protocol !== "https:") return null;
+  let embed = "";
+  const host = link.hostname.toLowerCase();
+  if (["youtube.com","www.youtube.com","m.youtube.com","youtu.be"].includes(host)) {
+    const id = host === "youtu.be" ? link.pathname.split("/")[1] : link.searchParams.get("v") || link.pathname.match(/^\/(?:embed|shorts|live)\/([^/]+)/)?.[1];
+    if (id && /^[\w-]{11}$/.test(id)) embed = "https://www.youtube-nocookie.com/embed/" + id;
+  } else if (["vimeo.com","www.vimeo.com","player.vimeo.com"].includes(host)) {
+    const match = link.pathname.match(/^\/(?:video\/)?(\d+)(?:\/([a-zA-Z0-9]+))?\/?$/);
+    if (match) { const hash = match[2] || link.searchParams.get("h"); embed = "https://player.vimeo.com/video/" + match[1] + (hash && /^[a-zA-Z0-9]+$/.test(hash) ? "?h="+hash : ""); }
+  }
+  return <section style={{marginBottom:24}}>
+    <h3>Herecký showreel</h3>
+    {embed ? <iframe title="Herecký showreel" src={embed} loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowFullScreen referrerPolicy="strict-origin-when-cross-origin" style={{width:"100%",aspectRatio:"16 / 9",border:0,borderRadius:10}} /> : /\.(mp4|webm|mov)$/i.test(link.pathname) ? <video controls playsInline preload="none" src={link.href} style={{width:"100%",maxHeight:480}}/> : <p>Video nelze vložit přímo. Použijte odkaz níže.</p>}
+    <a href={link.href} target="_blank" rel="noopener noreferrer" style={{color:"#fff",textDecoration:"underline"}}>Otevřít původní video</a>
+  </section>;
 }
 
 function DetailPhoto({
