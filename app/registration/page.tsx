@@ -611,63 +611,20 @@ export default function Registration() {
             </button>
 
             {myLink && (
-              <div
-                className="success"
-                style={{
-                  marginTop: 20,
-                  padding: 20,
-                }}
-              >
-                <strong>
-                  Registration submitted successfully
-                </strong>
-
-                <p>
-                  Save this link. You can use it later
-                  to access your registration.
-                </p>
-
-                <div
-                  style={{
-                    display: "flex",
-                    gap: 10,
-                    flexWrap: "wrap",
-                    marginTop: 15,
-                  }}
-                >
-                  <a
-                    href={myLink}
-                    className="btn primary"
-                    style={{
-                      textDecoration: "none",
-                    }}
-                  >
-                    My registration
-                  </a>
-
-                  <button
-                    type="button"
-                    className="btn"
-                    onClick={copyLink}
-                  >
-                    {copied
-                      ? "✓ Link copied"
-                      : "📋 Copy link"}
-                  </button>
+              <div role="dialog" aria-modal="true" aria-labelledby="registration-complete" style={{position:"fixed",inset:0,zIndex:9999,background:"rgba(0,0,0,.85)",display:"flex",alignItems:"center",justifyContent:"center",padding:16,overflowY:"auto"}}>
+                <div style={{width:"100%",maxWidth:560,maxHeight:"90dvh",overflowY:"auto",boxSizing:"border-box",background:"#161616",color:"#fff",border:"1px solid #cba65b",borderRadius:18,padding:"24px 20px",boxShadow:"0 16px 70px #000",textAlign:"center"}}>
+                  <div aria-hidden="true" style={{fontSize:48,color:"#76d49a"}}>✓</div>
+                  <h2 id="registration-complete" style={{fontSize:26,margin:"8px 0",color:"#fff"}}>Profile completed!</h2>
+                  <p style={{fontSize:17,color:"#fff"}}>Your profile has been submitted for review by LEXAPA CASTING.</p>
+                  <div style={{background:"#292318",border:"1px solid #cba65b",borderRadius:10,padding:14,margin:"20px 0",textAlign:"left"}}>
+                    <strong style={{fontSize:18,color:"#f3d28b"}}>IMPORTANT: Save your personal link</strong>
+                    <p style={{fontSize:15,color:"#fff"}}>Use this link to access and update your profile later. Keep it private.</p>
+                    <textarea aria-label="Personal profile link" value={myLink} readOnly rows={4} onFocus={e=>e.currentTarget.select()} style={{width:"100%",boxSizing:"border-box",background:"#fff",color:"#111",fontSize:16,lineHeight:1.5,padding:12,borderRadius:8,overflowWrap:"anywhere",resize:"none"}} />
+                    <button type="button" onClick={copyLink} autoFocus style={{width:"100%",padding:14,marginTop:10,background:"#e6bd68",color:"#111",border:0,borderRadius:8,fontSize:17,fontWeight:700,cursor:"pointer"}}>{copied ? "✓ Link copied" : "Copy personal link"}</button>
+                  </div>
+                  <a href={myLink} className="btn" style={{display:"block",padding:12,color:"#fff",textDecoration:"none"}}>Open my profile</a>
+                  <button type="button" onClick={()=>{setMyLink("");setMsg("");}} style={{marginTop:12,padding:10,background:"transparent",color:"#ddd",border:0,textDecoration:"underline",cursor:"pointer"}}>Close confirmation</button>
                 </div>
-
-                <input
-                  value={myLink}
-                  readOnly
-                  onFocus={(e) =>
-                    e.currentTarget.select()
-                  }
-                  style={{
-                    width: "100%",
-                    marginTop: 15,
-                    padding: 10,
-                  }}
-                />
               </div>
             )}
           </form>
