@@ -403,6 +403,7 @@ export default function AdminPage() {
           city: editingCandidate.city,
           kraj: editingCandidate.kraj,
           height_cm: editingCandidate.height_cm,
+          role: editingCandidate.role,
           photo_paths: paths,
         };
         const { data, error } = await supabase.from("candidates").update(changes).eq("id", editingCandidate.id).select("id").single();
@@ -534,13 +535,14 @@ function downloadBackup() {
   function matchesRole(candidate: Candidate) {
     if (roleFilter === "Všichni") return true;
 
-    const role = (candidate.role || "").toLowerCase();
+    const role = (candidate.role || "").trim().toLowerCase();
+    if (["FE","EPI","Profesionální herec / herečka","Herec / herečka"].includes(roleFilter)) return role === roleFilter.toLowerCase();
 
     if (roleFilter === "Herci") {
       return (
         role.includes("herec") ||
         role.includes("herečka") ||
-        role.includes("actor")
+        role.includes("actor") || role === "fe" || role === "epi"
       );
     }
 
@@ -557,7 +559,7 @@ function downloadBackup() {
         !role.includes("herečka") &&
         !role.includes("actor") &&
         !role.includes("komparz") &&
-        !role.includes("kompar")
+        !role.includes("kompar") && role !== "fe" && role !== "epi"
       );
     }
 
@@ -902,6 +904,10 @@ function downloadBackup() {
             >
               <option>Všichni</option>
               <option>Herci</option>
+              <option>Herec / herečka</option>
+              <option value="FE">FE – výrazný komparz</option>
+              <option value="EPI">EPI – epizodní role</option>
+              <option>Profesionální herec / herečka</option>
               <option>Komparz</option>
               <option>Ostatní</option>
             </select>
@@ -1252,6 +1258,11 @@ function downloadBackup() {
                   <input value={editingCandidate[field] ?? ""} onChange={e => setEditingCandidate(c => c ? { ...c, [field]: field === "height_cm" ? (e.target.value ? Number(e.target.value) : null) : e.target.value } : c)} style={{ display: "block", width: "100%", boxSizing: "border-box", padding: 10, marginTop: 4, borderRadius: 6 }} />
                 </label>
               ))}
+              <label style={{ display: "block", marginBottom: 12 }}>Role / typ
+                <select value={editingCandidate.role || ""} onChange={e => setEditingCandidate(c => c ? {...c, role:e.target.value} : c)} style={{display:"block",width:"100%",padding:10,marginTop:4}}>
+                  {Array.from(new Set([editingCandidate.role || "", "Komparz", "FE", "EPI", "Herec / herečka", "Profesionální herec / herečka", "Statista", "Model / modelka", "Kaskadér", "Filmový štáb", "Jiné"])).map(v => <option key={v} value={v}>{v === "FE" ? "FE – výrazný komparz" : v === "EPI" ? "EPI – epizodní role" : v}</option>)}
+                </select>
+              </label>
               <label style={{ display: "block", marginBottom: 12 }}>
                 Přidat nové fotografie
                 <input type="file" accept="image/*" multiple onChange={e => setEditFiles(Array.from(e.target.files || []))} style={{ display: "block", marginTop: 8 }} />
