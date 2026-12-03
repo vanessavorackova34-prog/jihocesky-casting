@@ -20,6 +20,8 @@ type Candidate = {
   phone: string | null;
   email: string | null;
   role: string;
+  hair_color: string | null;
+  eye_color: string | null;
   height_cm: number | null;
   height_centimetres: number | null;
   experience: string | null;
@@ -61,6 +63,8 @@ export default function AdminPage() {
   const [cityFilter, setCityFilter] = useState("");
 
   const [search, setSearch] = useState("");
+  const [smart, setSmart] = useState("");
+  const [smartQuery, setSmartQuery] = useState("");
   const [photoshootFilter, setPhotoshootFilter] = useState("Všichni");
   const [transportFilter, setTransportFilter] = useState("Všichni");
   const [minHeight, setMinHeight] = useState("");
@@ -404,6 +408,8 @@ export default function AdminPage() {
           kraj: editingCandidate.kraj,
           height_cm: editingCandidate.height_cm,
           role: editingCandidate.role,
+          hair_color: editingCandidate.hair_color || null,
+          eye_color: editingCandidate.eye_color || null,
           photo_paths: paths,
         };
         const { data, error } = await supabase.from("candidates").update(changes).eq("id", editingCandidate.id).select("id").single();
@@ -633,6 +639,7 @@ function downloadBackup() {
   }
 
   function resetFilters() {
+    setSmart(""); setSmartQuery("");
     setRoleFilter("Všichni");
     setGenderFilter("Všichni");
     setAgeFilter("Všichni");
@@ -649,7 +656,32 @@ function downloadBackup() {
   const cities =
     getCitiesForRegion(regionFilter);
 
+
+  const norm = (v: unknown) => String(v ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+  const sq = norm(smartQuery);
+  const ageRange = sq.match(/(?:vek\s*)?(\d{1,2})\s*(?:\/|-|–|az|do)\s*(\d{1,2})/);
+  const exactAge = !ageRange && sq.match(/(?:vek\s*(\d{1,2})|(\d{1,2})\s*let)/);
+  const sex = /\b(kluk|chlapec|muz|muze|chlap|male)\b/.test(sq) ? "male" : /\b(divka|holka|zena|zeny|female)\b/.test(sq) ? "female" : "";
+  const hair = sq.match(/(hned|cern|blond|zrz|sed|bil|tmav|svetl)[a-z]*\s+vlas/);
+  const eyes = sq.match(/(hned|modr|zelen|sed|orisk)[a-z]*\s+oc/);
+  const height = sq.match(/(\d{3})\s*(?:-|–|\/|az)\s*(\d{3})\s*cm|(\d{3})\s*cm/);
+  const smartRole = /\bepi\b|epizod/.test(sq) ? "EPI" : /\bfe\b|vyrazny komparz/.test(sq) ? "FE" : /profesionalni herec|profi herec/.test(sq) ? "Profesionální herec / herečka" : /\bkomparz\b/.test(sq) ? "Komparz" : "";
+  const smartLabels = [ageRange && "Věk "+ageRange[1]+"–"+ageRange[2],exactAge && "Věk "+(exactAge[1]||exactAge[2]),sex && (sex==="male"?"Muž / chlapec":"Žena / dívka"),hair && "Vlasy: "+hair[0],eyes && "Oči: "+eyes[0],height && "Výška: "+height[0],smartRole].filter(Boolean);
+  function matchesSmart(c: Candidate) {
+    if (!sq) return true;
+    if (!smartLabels.length) return false;
+    if (ageRange && (c.age == null || c.age < Math.min(+ageRange[1],+ageRange[2]) || c.age > Math.max(+ageRange[1],+ageRange[2]))) return false;
+    if (exactAge && c.age !== +(exactAge[1]||exactAge[2])) return false;
+    if (sex && c.gender !== sex) return false;
+    if (hair && !norm(c.hair_color).startsWith(hair[1])) return false;
+    if (eyes && !norm(c.eye_color).startsWith(eyes[1])) return false;
+    if (height) { const h = c.height_cm ?? c.height_centimetres; if (!h || (height[3] ? h !== +height[3] : h < +height[1] || h > +height[2])) return false; }
+    if (smartRole && c.role !== smartRole) return false;
+    return true;
+  }
+
   const visibleCandidates = candidates
+    .filter(matchesSmart)
     .filter(
       (candidate) =>
         (photoshootFilter === "Ano" || (candidate.status || "pending") === filter)
@@ -858,6 +890,16 @@ function downloadBackup() {
           </button>
         </div>
 
+        <section style={{background:"#17120a",border:"1px solid #d5a94f",borderRadius:12,padding:16,marginBottom:20}}>
+          <h2 style={{marginTop:0,color:"#f4d28c"}}>LEXAPA SMART SEARCH</h2>
+          <form onSubmit={e=>{e.preventDefault();setSmartQuery(smart.trim());setFilter("approved");setSelectedIds([]);}} style={{display:"flex",gap:8,flexWrap:"wrap"}}>
+            <input aria-label="Castingové zadání" placeholder="Věk 14/17, kluk, hnědé vlasy" value={smart} onChange={e=>setSmart(e.target.value)} style={{...inputStyle,flex:1,minWidth:180}}/>
+            <button type="submit" style={actionButton}>Vyhledat</button>
+            <button type="button" style={actionButton} onClick={()=>{setSmart("");setSmartQuery("");}}>Vymazat</button>
+          </form>
+          <p style={{fontSize:13}}>Podporuje věk, pohlaví, barvu vlasů a očí, výšku v cm a kategorie EPI, FE, komparz a profi herec. Ostatní slova nejsou vyhodnocována. Nevyplněné barvy se nezapočítávají.</p>
+          {smartQuery && <p>{smartLabels.length ? smartLabels.join(" · ") : "Zadání nebylo rozpoznáno."} · {visibleCandidates.length} výsledků</p>}
+        </section>
         {photoshootCountError && <p role="alert" style={{color:"#ffaaaa",marginBottom:16}}>{photoshootCountError}</p>}
 
         <section
@@ -1251,7 +1293,7 @@ function downloadBackup() {
               <h2>✏️ Upravit profil</h2>
               <p>Profil a jeho historie zůstanou zachované.</p>
               {([
-                ["first_name", "Jméno"], ["last_name", "Příjmení"], ["phone", "Telefon"], ["email", "E-mail"], ["city", "Město"], ["kraj", "Kraj"], ["height_cm", "Výška (cm)"]
+                ["first_name", "Jméno"], ["last_name", "Příjmení"], ["phone", "Telefon"], ["email", "E-mail"], ["city", "Město"], ["kraj", "Kraj"], ["height_cm", "Výška (cm)"], ["hair_color", "Barva vlasů"], ["eye_color", "Barva očí"]
               ] as const).map(([field, label]) => (
                 <label key={field} style={{ display: "block", marginBottom: 12 }}>
                   {label}
@@ -1483,6 +1525,8 @@ function downloadBackup() {
 
                 <Info label="Řidičský průkaz" value={selectedCandidate.has_driving_license ? "Ano" : "Ne"} />
                 <Info label="Vlastní auto" value={selectedCandidate.has_own_car ? "Ano" : "Ne"} />
+                <Info label="Barva vlasů" value={selectedCandidate.hair_color} />
+                <Info label="Barva očí" value={selectedCandidate.eye_color} />
                 <Info label="Konfekční velikost" value={selectedCandidate.clothing_size} />
                 <Info label="Velikost kalhot" value={selectedCandidate.trouser_size} />
                 <Info label="Obvod hlavy" value={selectedCandidate.head_cm ? `${selectedCandidate.head_cm} cm` : null} />
