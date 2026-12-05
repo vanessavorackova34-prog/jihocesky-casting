@@ -9,7 +9,7 @@ const SUPABASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL!;
 const SUPABASE_KEY = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!;
 
 const MAX_PHOTOS = 10;
-const MAX_FILE_SIZE = 10 * 1024 * 1024;
+const MAX_FILE_SIZE = 15 * 1024 * 1024;
 
 function safeFileName(name: string) {
   return name
@@ -177,7 +177,7 @@ export default function Registration() {
 
     if (invalid) {
       setErr(
-        "Fotografie musí být obrázky a každá může mít maximálně 10 MB."
+        "Fotografie musí být obrázky a každá může mít maximálně 15 MB."
       );
       return;
     }
@@ -593,7 +593,7 @@ export default function Registration() {
                     marginTop: 6,
                   }}
                 >
-                  Max. 10 fotografií, 10 MB každá. Před odesláním se fotografie automaticky optimalizují pro rychlé a kvalitní zobrazení.
+                  Max. 10 fotografií, 15 MB každá. Před odesláním se fotografie automaticky optimalizují pro rychlé a kvalitní zobrazení.
                 </div>
               </div>
               <div className="field full">

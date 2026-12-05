@@ -381,6 +381,26 @@ export default function AdminPage() {
       await loadCandidates();
     }
   }
+async function optimizeAdminPhoto(file: File): Promise<File> {
+  if (!/^image\/(jpeg|png|webp)$/.test(file.type) || file.size <= 2 * 1024 * 1024) return file;
+  const url = URL.createObjectURL(file);
+  try {
+    const img = new Image();
+    img.src = url;
+    await img.decode();
+    const scale = Math.min(1, 3200 / Math.max(img.naturalWidth, img.naturalHeight));
+    const canvas = document.createElement("canvas");
+    canvas.width = Math.max(1, Math.round(img.naturalWidth * scale));
+    canvas.height = Math.max(1, Math.round(img.naturalHeight * scale));
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return file;
+    ctx.fillStyle = "#fff";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+    const blob = await new Promise<Blob | null>(resolve => canvas.toBlob(resolve, "image/jpeg", 0.94));
+    return blob && blob.size < file.size ? new File([blob], file.name.replace(/\.[^.]+$/, "") + ".jpg", {type:"image/jpeg"}) : file;
+  } catch { return file; } finally { URL.revokeObjectURL(url); }
+}
   async function saveCandidateEdit() {
     if (!supabase || !editingCandidate || savingEdit) return;
     setSavingEdit(true);
@@ -391,9 +411,10 @@ export default function AdminPage() {
       if (paths.length + editFiles.length > 10) throw new Error("Profil může obsahovat maximálně 10 fotografií.");
       const uploaded: string[] = [];
       try {
-        for (const file of editFiles) {
+        for (const originalFile of editFiles) {
+          const file = await optimizeAdminPhoto(originalFile);
           if (!file.type.startsWith("image/")) throw new Error("Lze nahrát pouze obrázky.");
-          if (file.size > 15 * 1024 * 1024) throw new Error("Fotografie musí mít nejvýše 15 MB.");
+          if (originalFile.size > 50 * 1024 * 1024) throw new Error("Fotografie musí mít nejvýše 50 MB.");
           const ext = (file.name.split(".").pop() || "jpg").toLowerCase().replace(/[^a-z0-9]/g, "");
           const filePath = `${editingCandidate.id}/admin-${crypto.randomUUID()}.${ext}`;
           const { error } = await supabase.storage.from("fotky-hercu").upload(filePath, file, { upsert: false, contentType: file.type });

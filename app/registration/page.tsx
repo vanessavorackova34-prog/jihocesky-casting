@@ -9,7 +9,7 @@ const SUPABASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL!;
 const SUPABASE_KEY = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!;
 
 const MAX_PHOTOS = 10;
-const MAX_FILE_SIZE = 10 * 1024 * 1024;
+const MAX_FILE_SIZE = 15 * 1024 * 1024;
 
 function safeFileName(name: string) {
   return name
@@ -164,7 +164,7 @@ export default function Registration() {
 
     if (photos.length < 1 || photos.length > MAX_PHOTOS) {
       setErr(
-        "Please upload between one and five photos."
+        "Please upload between one and ten photos."
       );
       return;
     }
@@ -177,7 +177,7 @@ export default function Registration() {
 
     if (invalid) {
       setErr(
-        "Photos must be images, each no larger than 10 MB."
+        "Photos must be images, each no larger than 15 MB."
       );
       return;
     }
@@ -590,7 +590,7 @@ export default function Registration() {
                     marginTop: 6,
                   }}
                 >
-                  Up to 10 photos, 10 MB each. Photos are optimized automatically before upload.
+                  Up to 10 photos, 15 MB each. Photos are optimized automatically before upload.
                 </div>
               </div>
               <div className="field full">

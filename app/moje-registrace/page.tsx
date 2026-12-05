@@ -7,7 +7,7 @@ const SUPABASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL!;
 const SUPABASE_KEY = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!;
 
 const MAX_PHOTOS = 10;
-const MAX_FILE_SIZE = 10 * 1024 * 1024;
+const MAX_FILE_SIZE = 15 * 1024 * 1024;
 
 type Candidate = {
   id: string;
@@ -233,7 +233,7 @@ export default function MojeRegistrace() {
 
     if (invalid) {
       setError(
-        "Každá fotografie musí být obrázek do 10 MB."
+        "Každá fotografie musí být obrázek do 15 MB."
       );
       return;
     }
