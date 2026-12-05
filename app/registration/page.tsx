@@ -8,7 +8,7 @@ import { europeanCountries } from "../../lib/countries";
 const SUPABASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL!;
 const SUPABASE_KEY = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!;
 
-const MAX_PHOTOS = 5;
+const MAX_PHOTOS = 10;
 const MAX_FILE_SIZE = 10 * 1024 * 1024;
 
 function safeFileName(name: string) {
@@ -573,7 +573,7 @@ export default function Registration() {
               </div>
 
               <div className="field full">
-                <label>Photos * (1–5)</label>
+                <label>Photos * (1–10)</label>
 
                 <input
                   name="photos"
@@ -590,7 +590,7 @@ export default function Registration() {
                     marginTop: 6,
                   }}
                 >
-                  Up to 5 photos, 10 MB each. Photos are optimized automatically before upload.
+                  Up to 10 photos, 10 MB each. Photos are optimized automatically before upload.
                 </div>
               </div>
               <div className="field full">

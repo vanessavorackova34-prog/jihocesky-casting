@@ -8,7 +8,7 @@ import { europeanCountries } from "../../lib/countries";
 const SUPABASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL!;
 const SUPABASE_KEY = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!;
 
-const MAX_PHOTOS = 5;
+const MAX_PHOTOS = 10;
 const MAX_FILE_SIZE = 10 * 1024 * 1024;
 
 function safeFileName(name: string) {
@@ -164,7 +164,7 @@ export default function Registration() {
 
     if (photos.length < 1 || photos.length > MAX_PHOTOS) {
       setErr(
-        "Nahraj prosím alespoň jednu a maximálně pět fotografií."
+        "Nahraj prosím alespoň jednu a maximálně deset fotografií."
       );
       return;
     }
@@ -576,7 +576,7 @@ export default function Registration() {
               </div>
 
               <div className="field full">
-                <label>Fotografie * (1-5)</label>
+                <label>Fotografie * (1–10)</label>
 
                 <input
                   name="photos"
@@ -593,7 +593,7 @@ export default function Registration() {
                     marginTop: 6,
                   }}
                 >
-                  Max. 5 fotografií, 10 MB každá. Před odesláním se fotografie automaticky optimalizují pro rychlé a kvalitní zobrazení.
+                  Max. 10 fotografií, 10 MB každá. Před odesláním se fotografie automaticky optimalizují pro rychlé a kvalitní zobrazení.
                 </div>
               </div>
               <div className="field full">

@@ -6,7 +6,7 @@ import Link from "next/link";
 const SUPABASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL!;
 const SUPABASE_KEY = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!;
 
-const MAX_PHOTOS = 5;
+const MAX_PHOTOS = 10;
 const MAX_FILE_SIZE = 10 * 1024 * 1024;
 
 type Candidate = {
@@ -736,7 +736,7 @@ export default function MojeRegistrace() {
             />
 
             <p className="muted">
-              Celkem může být maximálně 5 fotografií.
+              Celkem může být maximálně 10 fotografií.
             </p>
           </div>
 

@@ -388,6 +388,7 @@ export default function AdminPage() {
       const original = candidates.find(c => c.id === editingCandidate.id);
       if (!original) throw new Error("Profil nebyl nalezen.");
       const paths = replacePhotos ? [] : [...(original.photo_paths || [])];
+      if (paths.length + editFiles.length > 10) throw new Error("Profil může obsahovat maximálně 10 fotografií.");
       const uploaded: string[] = [];
       try {
         for (const file of editFiles) {
