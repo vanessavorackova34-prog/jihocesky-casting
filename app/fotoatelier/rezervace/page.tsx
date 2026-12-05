@@ -9,7 +9,7 @@ const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
 const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 const table = "photoatelier_reservations";
 const statuses = { pending: "Čeká na potvrzení", confirmed: "Potvrzeno", cancelled: "Zrušeno" };
-const times = Array.from({ length: 21 }, (_, index) =>
+const times = Array.from({ length: 15 }, (_, index) =>
   `${10 + Math.floor(index / 3)}:${String(index % 3 * 20).padStart(2, "0")}`
 ).filter((time) => !time.startsWith("12:"));
 
@@ -151,6 +151,7 @@ export default function PhotoatelierAdmin() {
             </label>
             <label className="field">Čas focení
               <select name="time" defaultValue={row.booking_time.slice(0, 5)}>
+                {!times.includes(row.booking_time.slice(0, 5)) && <option>{row.booking_time.slice(0, 5)}</option>}
                 {times.map((time) => <option key={time}>{time}</option>)}
               </select>
             </label>
