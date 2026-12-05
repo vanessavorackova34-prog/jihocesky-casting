@@ -43,7 +43,7 @@ export async function POST(request: Request) {
   }
   const { datum, cas, jmeno, email, telefon, poznamka, consent } = body ?? {};
   if (consent !== "yes" || typeof datum !== "string" || !datePattern.test(datum) ||
-      typeof cas !== "string" || !/^(1[0-6]):(00|20|40)$/.test(cas) ||
+      typeof cas !== "string" || !/^(1[0134]):(00|20|40)$/.test(cas) ||
       [jmeno, email, telefon, poznamka].some((value) => typeof value !== "string")) {
     return response({ error: "Zkontrolujte zvolený termín a kontaktní údaje." }, 400);
   }
